@@ -387,20 +387,20 @@
             <div class="absolute -top-1 -right-1 w-3 h-3 bg-[var(--accent-success)] rounded-full border-2 border-[var(--bg-primary)]"></div>
           </div>
           <div>
-            <span class="font-bold text-lg font-['Space_Grotesk']">AgentHealth</span>
+            <span class="font-bold text-lg font-['Space_Grotesk']" data-site="brand">AgentHealth</span>
             <div class="hidden sm:flex items-center gap-1.5 text-xs text-[var(--fg-muted)]">
               <span class="status-dot status-online" style="width: 6px; height: 6px;"></span>
-              <span>6 agents active</span>
+              <span data-site="brandTag">6 agents active</span>
             </div>
           </div>
         </div>
         
         <div class="hidden lg:flex items-center gap-6">
-          <a href="#network" class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors text-sm">Network</a>
-          <a href="#assistant" class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors text-sm">AI Assistant</a>
-          <a href="#monitor" class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors text-sm">Live Monitor</a>
-          <a href="#analytics" class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors text-sm">Analytics</a>
-          <a href="#fhir" class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors text-sm">FHIR Builder</a>
+          <a href="#network" class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors text-sm" data-site="navNetwork">Network</a>
+          <a href="#assistant" class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors text-sm" data-site="navAssistant">AI Assistant</a>
+          <a href="#monitor" class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors text-sm" data-site="navMonitor">Live Monitor</a>
+          <a href="#analytics" class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors text-sm" data-site="navAnalytics">Analytics</a>
+          <a href="#fhir" class="text-[var(--fg-secondary)] hover:text-[var(--fg-primary)] transition-colors text-sm" data-site="navFhir">FHIR Builder</a>
         </div>
 
         <div class="flex items-center gap-3">
@@ -449,15 +449,15 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="var(--accent-tertiary)">
             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
           </svg>
-          <span class="text-sm font-medium text-[var(--accent-tertiary)]">Healthcare AI Hackathon 2026</span>
+          <span class="text-sm font-medium text-[var(--accent-tertiary)]" data-site="heroBadge">Healthcare AI Hackathon 2026</span>
         </div>
         
         <h1 class="reveal active stagger-2 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight mb-8">
-          Agents Assemble<br>
-          <span class="gradient-text">Healthcare AI Endgame</span>
+          <span data-site="heroLine1">Agents Assemble</span><br>
+          <span class="gradient-text" data-site="heroLine2">Healthcare AI Endgame</span>
         </h1>
         
-        <p class="reveal active stagger-3 text-lg sm:text-xl text-[var(--fg-secondary)] max-w-3xl mx-auto mb-10">
+        <p class="reveal active stagger-3 text-lg sm:text-xl text-[var(--fg-secondary)] max-w-3xl mx-auto mb-10" data-site="heroDesc">
           Interoperable healthcare agents powered by 
           <span class="text-[var(--accent-primary)] font-semibold">MCP</span>, 
           <span class="text-[var(--accent-secondary)] font-semibold">A2A</span>, and 
@@ -466,10 +466,10 @@
         
         <div class="reveal active stagger-4 flex flex-col sm:flex-row gap-4 justify-center mb-16">
           <button onclick="scrollTo('network')" class="btn-primary text-base">
-            <span>Explore Network</span>
+            <span data-site="heroCtaPrimary">Explore Network</span>
           </button>
           <button onclick="scrollTo('assistant')" class="btn-secondary text-base">
-            <span>Try AI Assistant</span>
+            <span data-site="heroCtaSecondary">Try AI Assistant</span>
           </button>
         </div>
       </div>
@@ -477,22 +477,22 @@
       <!-- Live Stats Grid -->
       <div class="reveal active stagger-5 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
         <div class="card text-center group">
-          <div class="text-3xl sm:text-4xl font-bold gradient-text mb-1" id="stat-agents">6</div>
+          <div class="text-3xl sm:text-4xl font-bold gradient-text mb-1" data-site="statAgents" id="stat-agents">6</div>
           <div class="text-sm text-[var(--fg-muted)]">Active Agents</div>
           <div class="progress-bar mt-3"><div class="progress-fill" style="width: 100%"></div></div>
         </div>
         <div class="card text-center">
-          <div class="text-3xl sm:text-4xl font-bold text-[var(--accent-secondary)] mb-1" id="stat-queries">2.4K</div>
+          <div class="text-3xl sm:text-4xl font-bold text-[var(--accent-secondary)] mb-1" data-site="statQueries" id="stat-queries">2.4K</div>
           <div class="text-sm text-[var(--fg-muted)]">Queries/sec</div>
           <div class="progress-bar mt-3"><div class="progress-fill" style="width: 75%"></div></div>
         </div>
         <div class="card text-center">
-          <div class="text-3xl sm:text-4xl font-bold text-[var(--accent-tertiary)] mb-1" id="stat-latency">12ms</div>
+          <div class="text-3xl sm:text-4xl font-bold text-[var(--accent-tertiary)] mb-1" data-site="statLatency" id="stat-latency">12ms</div>
           <div class="text-sm text-[var(--fg-muted)]">Avg Latency</div>
           <div class="progress-bar mt-3"><div class="progress-fill" style="width: 60%"></div></div>
         </div>
         <div class="card text-center">
-          <div class="text-3xl sm:text-4xl font-bold text-[var(--accent-success)] mb-1" id="stat-uptime">99.99%</div>
+          <div class="text-3xl sm:text-4xl font-bold text-[var(--accent-success)] mb-1" data-site="statUptime" id="stat-uptime">99.99%</div>
           <div class="text-sm text-[var(--fg-muted)]">Uptime</div>
           <div class="progress-bar mt-3"><div class="progress-fill" style="width: 99%"></div></div>
         </div>
@@ -501,14 +501,14 @@
       <!-- Quick Actions -->
       <div class="reveal mt-12 flex flex-wrap justify-center gap-3">
         <button onclick="triggerDataFlow()" class="btn-action tooltip" data-tooltip="Press Space">
-          <span>Simulate Data Flow</span>
+          <span data-site="quickSimulate">Simulate Data Flow</span>
           <span class="kbd ml-2 hide-mobile">Space</span>
         </button>
         <button onclick="showAchievement('First Steps', 'You explored the platform!')" class="btn-action">
-          <span>Test Achievement</span>
+          <span data-site="quickTest">Test Achievement</span>
         </button>
         <button onclick="triggerConfetti()" class="btn-action">
-          <span>Celebrate</span>
+          <span data-site="quickCelebrate">Celebrate</span>
         </button>
       </div>
     </div>
@@ -525,10 +525,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
         <div class="reveal inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[rgba(0,255,204,0.1)] border border-[rgba(0,255,204,0.3)] mb-4">
-          <span class="text-xs font-medium text-[var(--accent-primary)]">INTERACTIVE NETWORK</span>
+          <span class="text-xs font-medium text-[var(--accent-primary)]" data-site="networkLabel">INTERACTIVE NETWORK</span>
         </div>
-        <h2 class="reveal stagger-1 text-3xl sm:text-4xl md:text-5xl font-bold mb-4">Agent Network Topology</h2>
-        <p class="reveal stagger-2 text-base sm:text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto">
+        <h2 class="reveal stagger-1 text-3xl sm:text-4xl md:text-5xl font-bold mb-4" data-site="networkTitle">Agent Network Topology</h2>
+        <p class="reveal stagger-2 text-base sm:text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto" data-site="networkDesc">
           Click agents to explore. Watch real-time data flow through the healthcare ecosystem.
         </p>
       </div>
@@ -537,7 +537,7 @@
         <!-- Network Visualization -->
         <div class="lg:col-span-3 glass rounded-2xl p-6">
           <div class="flex items-center justify-between mb-6">
-            <h3 class="font-bold text-lg">Live Network</h3>
+            <h3 class="font-bold text-lg" data-site="networkLiveTitle">Live Network</h3>
             <div class="flex gap-2">
               <button onclick="triggerDataFlow()" class="btn-action text-sm">Flow Data</button>
               <button onclick="resetNetwork()" class="btn-action text-sm">Reset</button>
@@ -624,18 +624,18 @@
         <!-- Agent Details -->
         <div class="lg:col-span-2 space-y-6">
           <div class="glass rounded-2xl p-6" id="agent-info-card">
-            <h3 class="font-bold text-lg mb-4">Agent Information</h3>
+            <h3 class="font-bold text-lg mb-4" data-site="networkAgentInfoTitle">Agent Information</h3>
             <div id="agent-info" class="text-center py-10 text-[var(--fg-muted)]">
               <svg class="w-14 h-14 mx-auto mb-4 opacity-40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <circle cx="12" cy="12" r="10"/>
                 <path d="M12 16v-4M12 8h.01"/>
               </svg>
-              <p>Click on an agent node to explore</p>
+              <p data-site="networkActivityInitial">Click on an agent node to explore</p>
             </div>
           </div>
           
           <div class="glass rounded-2xl p-6">
-            <h3 class="font-bold text-lg mb-4">Activity Feed</h3>
+            <h3 class="font-bold text-lg mb-4" data-site="networkActivityTitle">Activity Feed</h3>
             <div id="activity-feed" class="h-52 overflow-y-auto custom-scroll space-y-2 text-sm">
               <div class="chat-message flex items-start gap-3 p-3 rounded-xl bg-[rgba(0,255,204,0.05)]">
                 <span class="status-dot status-online mt-1" style="width: 8px; height: 8px;"></span>
@@ -653,10 +653,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
         <div class="reveal inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[rgba(0,180,255,0.1)] border border-[rgba(0,180,255,0.3)] mb-4">
-          <span class="text-xs font-medium text-[var(--accent-secondary)]">AI POWERED</span>
+          <span class="text-xs font-medium text-[var(--accent-secondary)]" data-site="assistantLabel">AI POWERED</span>
         </div>
-        <h2 class="reveal stagger-1 text-3xl sm:text-4xl md:text-5xl font-bold mb-4">Health AI Assistant</h2>
-        <p class="reveal stagger-2 text-base sm:text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto">
+        <h2 class="reveal stagger-1 text-3xl sm:text-4xl md:text-5xl font-bold mb-4" data-site="assistantTitle">Health AI Assistant</h2>
+        <p class="reveal stagger-2 text-base sm:text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto" data-site="assistantDesc">
           Ask questions about patient data, FHIR resources, or healthcare workflows
         </p>
       </div>
@@ -673,14 +673,14 @@
                 </svg>
               </div>
               <div>
-                <h3 class="font-bold">Health Agent AI</h3>
+                <h3 class="font-bold" data-site="assistantName">Health Agent AI</h3>
                 <div class="flex items-center gap-1.5 text-xs text-[var(--accent-success)]">
                   <span class="status-dot status-online" style="width: 6px; height: 6px;"></span>
-                  Online
+                  <span data-site="assistantStatus">Online</span>
                 </div>
               </div>
             </div>
-            <button onclick="clearChat()" class="btn-action text-sm">Clear Chat</button>
+            <button onclick="clearChat()" class="btn-action text-sm" data-site="chatClear">Clear Chat</button>
           </div>
           
           <!-- Chat Messages -->
@@ -691,7 +691,7 @@
                   <path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"/>
                 </svg>
               </div>
-              <div class="bg-[rgba(0,180,255,0.1)] border border-[rgba(0,180,255,0.2)] rounded-2xl rounded-tl-sm p-4 max-w-lg">
+              <div class="bg-[rgba(0,180,255,0.1)] border border-[rgba(0,180,255,0.2)] rounded-2xl rounded-tl-sm p-4 max-w-lg" data-site="assistantWelcome">
                 <p class="text-sm">Hello! I'm your Health AI Assistant. I can help you with:</p>
                 <ul class="text-sm text-[var(--fg-secondary)] mt-2 space-y-1">
                   <li>• Patient data queries</li>
@@ -705,20 +705,20 @@
           
           <!-- Quick Prompts -->
           <div class="flex flex-wrap gap-2 px-6 py-3 border-t border-[var(--border-color)]">
-            <button onclick="askAI('Show patient vitals')" class="btn-action text-xs">Patient Vitals</button>
-            <button onclick="askAI('Explain FHIR Patient resource')" class="btn-action text-xs">FHIR Patient</button>
-            <button onclick="askAI('What are the active alerts?')" class="btn-action text-xs">Active Alerts</button>
-            <button onclick="askAI('Generate care summary')" class="btn-action text-xs">Care Summary</button>
+            <button onclick="askAI('Show patient vitals')" class="btn-action text-xs" data-site="promptVitals">Patient Vitals</button>
+            <button onclick="askAI('Explain FHIR Patient resource')" class="btn-action text-xs" data-site="promptFhir">FHIR Patient</button>
+            <button onclick="askAI('What are the active alerts?')" class="btn-action text-xs" data-site="promptAlerts">Active Alerts</button>
+            <button onclick="askAI('Generate care summary')" class="btn-action text-xs" data-site="promptCare">Care Summary</button>
           </div>
           
           <!-- Chat Input -->
           <div class="p-4 border-t border-[var(--border-color)]">
             <div class="flex gap-3">
-              <input type="text" id="chat-input" placeholder="Ask about healthcare data..."
+              <input type="text" id="chat-input" data-site="chatPlaceholder" placeholder="Ask about healthcare data..."
                 class="flex-1 bg-[rgba(0,0,0,0.3)] border border-[var(--border-color)] rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--accent-secondary)] transition-colors"
                 onkeypress="if(event.key==='Enter')sendMessage()">
               <button onclick="sendMessage()" class="btn-primary">
-                <span>Send</span>
+                <span data-site="chatSend">Send</span>
               </button>
             </div>
           </div>
@@ -732,10 +732,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
         <div class="reveal inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[rgba(255,77,109,0.1)] border border-[rgba(255,77,109,0.3)] mb-4">
-          <span class="text-xs font-medium text-[var(--accent-danger)]">LIVE MONITORING</span>
+          <span class="text-xs font-medium text-[var(--accent-danger)]" data-site="monitorLabel">LIVE MONITORING</span>
         </div>
-        <h2 class="reveal stagger-1 text-3xl sm:text-4xl md:text-5xl font-bold mb-4">Clinical Dashboard</h2>
-        <p class="reveal stagger-2 text-base sm:text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto">
+        <h2 class="reveal stagger-1 text-3xl sm:text-4xl md:text-5xl font-bold mb-4" data-site="monitorTitle">Clinical Dashboard</h2>
+        <p class="reveal stagger-2 text-base sm:text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto" data-site="monitorDesc">
           Real-time patient monitoring with advanced ECG visualization
         </p>
       </div>
@@ -743,7 +743,7 @@
       <div class="reveal stagger-3 grid lg:grid-cols-4 gap-6">
         <!-- Patient List -->
         <div class="glass rounded-2xl p-6">
-          <h3 class="font-bold text-lg mb-4">Patients</h3>
+          <h3 class="font-bold text-lg mb-4" data-site="monitorPatientsTitle">Patients</h3>
           <div id="patient-list" class="space-y-3"></div>
         </div>
 
@@ -753,9 +753,9 @@
           <div class="glass rounded-2xl p-6">
             <div class="flex items-center justify-between mb-4">
               <div>
-                <h3 class="font-bold text-lg">ECG Monitor</h3>
+                <h3 class="font-bold text-lg" data-site="monitorEcgTitle">ECG Monitor</h3>
                 <div class="flex items-center gap-2 mt-1">
-                  <span id="ecg-mode" class="text-xs px-2 py-0.5 rounded bg-[rgba(0,255,204,0.1)] text-[var(--accent-primary)]">NORMAL</span>
+                  <span id="ecg-mode" class="text-xs px-2 py-0.5 rounded bg-[rgba(0,255,204,0.1)] text-[var(--accent-primary)]" data-site="monitorEcgMode">NORMAL</span>
                 </div>
               </div>
               <div class="text-right">
@@ -780,24 +780,24 @@
           <!-- Other Vitals -->
           <div class="grid grid-cols-2 gap-4">
             <div class="vital-card" id="bp-card">
-              <div class="text-xs text-[var(--fg-muted)] mb-1">Blood Pressure</div>
-              <div class="vital-value text-[var(--accent-secondary)]" id="bp-display">120/80</div>
-              <div class="text-xs text-[var(--fg-muted)]">mmHg</div>
+              <div class="text-xs text-[var(--fg-muted)] mb-1" data-site="monitorBpLabel">Blood Pressure</div>
+              <div class="vital-value text-[var(--accent-secondary)]" data-site="monitorBpValue" id="bp-display">120/80</div>
+              <div class="text-xs text-[var(--fg-muted)]" data-site="monitorBpUnit">mmHg</div>
             </div>
             <div class="vital-card" id="o2-card">
-              <div class="text-xs text-[var(--fg-muted)] mb-1">SpO2</div>
-              <div class="vital-value text-[var(--accent-tertiary)]" id="o2-display">98</div>
-              <div class="text-xs text-[var(--fg-muted)]">%</div>
+              <div class="text-xs text-[var(--fg-muted)] mb-1" data-site="monitorO2Label">SpO2</div>
+              <div class="vital-value text-[var(--accent-tertiary)]" data-site="monitorO2Value" id="o2-display">98</div>
+              <div class="text-xs text-[var(--fg-muted)]" data-site="monitorO2Unit">%</div>
             </div>
             <div class="vital-card" id="temp-card">
-              <div class="text-xs text-[var(--fg-muted)] mb-1">Temperature</div>
-              <div class="vital-value text-[var(--accent-warning)]" id="temp-display">98.6</div>
-              <div class="text-xs text-[var(--fg-muted)]">°F</div>
+              <div class="text-xs text-[var(--fg-muted)] mb-1" data-site="monitorTempLabel">Temperature</div>
+              <div class="vital-value text-[var(--accent-warning)]" data-site="monitorTempValue" id="temp-display">98.6</div>
+              <div class="text-xs text-[var(--fg-muted)]" data-site="monitorTempUnit">°F</div>
             </div>
             <div class="vital-card" id="rr-card">
-              <div class="text-xs text-[var(--fg-muted)] mb-1">Resp Rate</div>
-              <div class="vital-value text-[var(--accent-success)]" id="rr-display">16</div>
-              <div class="text-xs text-[var(--fg-muted)]">/min</div>
+              <div class="text-xs text-[var(--fg-muted)] mb-1" data-site="monitorRrLabel">Resp Rate</div>
+              <div class="vital-value text-[var(--accent-success)]" data-site="monitorRrValue" id="rr-display">16</div>
+              <div class="text-xs text-[var(--fg-muted)]" data-site="monitorRrUnit">/min</div>
             </div>
           </div>
         </div>
@@ -805,23 +805,23 @@
         <!-- Alerts & Actions -->
         <div class="space-y-6">
           <div class="glass rounded-2xl p-6">
-            <h3 class="font-bold text-lg mb-4">Alerts</h3>
+            <h3 class="font-bold text-lg mb-4" data-site="monitorAlertsTitle">Alerts</h3>
             <div id="alerts-list" class="space-y-3 max-h-48 overflow-y-auto custom-scroll">
               <div class="p-3 rounded-xl bg-[rgba(0,232,157,0.1)] border border-[rgba(0,232,157,0.3)]">
                 <div class="flex items-center gap-2">
                   <span class="status-dot status-online" style="width: 8px; height: 8px;"></span>
-                  <span class="text-sm text-[var(--accent-success)]">All vitals normal</span>
+                  <span class="text-sm text-[var(--accent-success)]" data-site="monitorAlertNormal">All vitals normal</span>
                 </div>
               </div>
             </div>
           </div>
           
           <div class="glass rounded-2xl p-6">
-            <h3 class="font-bold text-lg mb-4">Actions</h3>
+            <h3 class="font-bold text-lg mb-4" data-site="monitorActionsTitle">Actions</h3>
             <div class="space-y-3">
-              <button onclick="generateFHIRObservation()" class="btn-action w-full text-sm">Generate FHIR</button>
-              <button onclick="simulateAlert()" class="btn-action w-full text-sm">Trigger Alert</button>
-              <button onclick="resetMonitor()" class="btn-action w-full text-sm">Reset Monitor</button>
+              <button onclick="generateFHIRObservation()" class="btn-action w-full text-sm" data-site="monitorActionFhir">Generate FHIR</button>
+              <button onclick="simulateAlert()" class="btn-action w-full text-sm" data-site="monitorActionAlert">Trigger Alert</button>
+              <button onclick="resetMonitor()" class="btn-action w-full text-sm" data-site="monitorActionReset">Reset Monitor</button>
             </div>
           </div>
         </div>
@@ -834,10 +834,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
         <div class="reveal inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[rgba(255,179,64,0.1)] border border-[rgba(255,179,64,0.3)] mb-4">
-          <span class="text-xs font-medium text-[var(--accent-warning)]">REAL-TIME ANALYTICS</span>
+          <span class="text-xs font-medium text-[var(--accent-warning)]" data-site="analyticsLabel">REAL-TIME ANALYTICS</span>
         </div>
-        <h2 class="reveal stagger-1 text-3xl sm:text-4xl md:text-5xl font-bold mb-4">System Analytics</h2>
-        <p class="reveal stagger-2 text-base sm:text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto">
+        <h2 class="reveal stagger-1 text-3xl sm:text-4xl md:text-5xl font-bold mb-4" data-site="analyticsTitle">System Analytics</h2>
+        <p class="reveal stagger-2 text-base sm:text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto" data-site="analyticsDesc">
           Monitor system performance, agent load, and data throughput in real-time
         </p>
       </div>
@@ -845,7 +845,7 @@
       <div class="reveal stagger-3 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Throughput Chart -->
         <div class="glass rounded-2xl p-6">
-          <h3 class="font-bold text-lg mb-4">Request Throughput</h3>
+          <h3 class="font-bold text-lg mb-4" data-site="analyticsThroughputTitle">Request Throughput</h3>
           <div class="h-48 flex items-end justify-between gap-1" id="throughput-chart">
             <!-- Bars generated by JS -->
           </div>
@@ -857,7 +857,7 @@
 
         <!-- Agent Load -->
         <div class="glass rounded-2xl p-6">
-          <h3 class="font-bold text-lg mb-4">Agent Load</h3>
+          <h3 class="font-bold text-lg mb-4" data-site="analyticsLoadTitle">Agent Load</h3>
           <div class="space-y-4" id="agent-load-chart">
             <!-- Generated by JS -->
           </div>
@@ -865,7 +865,7 @@
 
         <!-- Success Rate -->
         <div class="glass rounded-2xl p-6">
-          <h3 class="font-bold text-lg mb-4">Success Rate</h3>
+          <h3 class="font-bold text-lg mb-4" data-site="analyticsSuccessTitle">Success Rate</h3>
           <div class="flex items-center justify-center h-48">
             <div class="relative w-40 h-40">
               <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
@@ -874,7 +874,7 @@
               </svg>
               <div class="absolute inset-0 flex items-center justify-center">
                 <div class="text-center">
-                  <div class="text-3xl font-bold text-[var(--accent-primary)]" id="success-rate">99.2%</div>
+                  <div class="text-3xl font-bold text-[var(--accent-primary)]" data-site="analyticsSuccessRate" id="success-rate">99.2%</div>
                   <div class="text-xs text-[var(--fg-muted)]">Success</div>
                 </div>
               </div>
@@ -884,35 +884,35 @@
 
         <!-- Protocol Distribution -->
         <div class="glass rounded-2xl p-6">
-          <h3 class="font-bold text-lg mb-4">Protocol Usage</h3>
+          <h3 class="font-bold text-lg mb-4" data-site="analyticsProtocolTitle">Protocol Usage</h3>
           <div class="space-y-3">
             <div>
               <div class="flex justify-between text-sm mb-1">
-                <span>MCP</span>
-                <span class="text-[var(--accent-primary)]">42%</span>
+                <span data-site="analyticsMcpLabel">MCP</span>
+                <span class="text-[var(--accent-primary)]" data-site="analyticsMcpValue">42%</span>
               </div>
-              <div class="progress-bar"><div class="progress-fill" style="width: 42%; background: var(--accent-primary)"></div></div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 42%; background: var(--accent-primary)" data-site="analyticsMcpWidth"></div></div>
             </div>
             <div>
               <div class="flex justify-between text-sm mb-1">
-                <span>A2A</span>
-                <span class="text-[var(--accent-secondary)]">35%</span>
+                <span data-site="analyticsA2aLabel">A2A</span>
+                <span class="text-[var(--accent-secondary)]" data-site="analyticsA2aValue">35%</span>
               </div>
-              <div class="progress-bar"><div class="progress-fill" style="width: 35%; background: var(--accent-secondary)"></div></div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 35%; background: var(--accent-secondary)" data-site="analyticsA2aWidth"></div></div>
             </div>
             <div>
               <div class="flex justify-between text-sm mb-1">
-                <span>FHIR</span>
-                <span class="text-[var(--accent-tertiary)]">23%</span>
+                <span data-site="analyticsFhirLabel">FHIR</span>
+                <span class="text-[var(--accent-tertiary)]" data-site="analyticsFhirValue">23%</span>
               </div>
-              <div class="progress-bar"><div class="progress-fill" style="width: 23%; background: var(--accent-tertiary)"></div></div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 23%; background: var(--accent-tertiary)" data-site="analyticsFhirWidth"></div></div>
             </div>
           </div>
         </div>
 
         <!-- Response Time -->
         <div class="glass rounded-2xl p-6">
-          <h3 class="font-bold text-lg mb-4">Response Time</h3>
+          <h3 class="font-bold text-lg mb-4" data-site="analyticsResponseTitle">Response Time</h3>
           <div class="h-48 flex items-end justify-between gap-1" id="response-chart">
             <!-- Generated by JS -->
           </div>
@@ -924,23 +924,23 @@
 
         <!-- Active Connections -->
         <div class="glass rounded-2xl p-6">
-          <h3 class="font-bold text-lg mb-4">Active Connections</h3>
+          <h3 class="font-bold text-lg mb-4" data-site="analyticsConnectionsTitle">Active Connections</h3>
           <div class="text-center py-6">
-            <div class="text-5xl font-bold gradient-text" id="active-connections">147</div>
-            <div class="text-sm text-[var(--fg-muted)] mt-2">concurrent sessions</div>
+            <div class="text-5xl font-bold gradient-text" data-site="analyticsConnectionsCount" id="active-connections">147</div>
+            <div class="text-sm text-[var(--fg-muted)] mt-2" data-site="analyticsConnectionsLabel">concurrent sessions</div>
           </div>
           <div class="grid grid-cols-3 gap-2 mt-4">
             <div class="text-center p-2 rounded-lg bg-[rgba(0,0,0,0.2)]">
-              <div class="text-lg font-bold text-[var(--accent-primary)]">52</div>
-              <div class="text-xs text-[var(--fg-muted)]">Clinicians</div>
+              <div class="text-lg font-bold text-[var(--accent-primary)]" data-site="analyticsCliniciansCount">52</div>
+              <div class="text-xs text-[var(--fg-muted)]" data-site="analyticsCliniciansLabel">Clinicians</div>
             </div>
             <div class="text-center p-2 rounded-lg bg-[rgba(0,0,0,0.2)]">
-              <div class="text-lg font-bold text-[var(--accent-secondary)]">38</div>
-              <div class="text-xs text-[var(--fg-muted)]">Systems</div>
+              <div class="text-lg font-bold text-[var(--accent-secondary)]" data-site="analyticsSystemsCount">38</div>
+              <div class="text-xs text-[var(--fg-muted)]" data-site="analyticsSystemsLabel">Systems</div>
             </div>
             <div class="text-center p-2 rounded-lg bg-[rgba(0,0,0,0.2)]">
-              <div class="text-lg font-bold text-[var(--accent-tertiary)]">57</div>
-              <div class="text-xs text-[var(--fg-muted)]">Agents</div>
+              <div class="text-lg font-bold text-[var(--accent-tertiary)]" data-site="analyticsAgentsCount">57</div>
+              <div class="text-xs text-[var(--fg-muted)]" data-site="analyticsAgentsLabel">Agents</div>
             </div>
           </div>
         </div>
@@ -953,10 +953,10 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-16">
         <div class="reveal inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[rgba(157,92,255,0.1)] border border-[rgba(157,92,255,0.3)] mb-4">
-          <span class="text-xs font-medium text-[var(--accent-tertiary)]">FHIR R4 COMPLIANT</span>
+          <span class="text-xs font-medium text-[var(--accent-tertiary)]" data-site="fhirLabel">FHIR R4 COMPLIANT</span>
         </div>
-        <h2 class="reveal stagger-1 text-3xl sm:text-4xl md:text-5xl font-bold mb-4">FHIR Resource Builder</h2>
-        <p class="reveal stagger-2 text-base sm:text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto">
+        <h2 class="reveal stagger-1 text-3xl sm:text-4xl md:text-5xl font-bold mb-4" data-site="fhirTitle">FHIR Resource Builder</h2>
+        <p class="reveal stagger-2 text-base sm:text-lg text-[var(--fg-secondary)] max-w-2xl mx-auto" data-site="fhirDesc">
           Create and validate FHIR resources with real-time JSON preview
         </p>
       </div>
@@ -1012,14 +1012,14 @@
             </svg>
           </div>
           <div>
-            <span class="font-bold text-xl font-['Space_Grotesk']">AgentHealth</span>
-            <div class="text-sm text-[var(--fg-muted)]">Healthcare AI Hackathon 2026</div>
+            <span class="font-bold text-xl font-['Space_Grotesk']" data-site="footerBrand">AgentHealth</span>
+            <div class="text-sm text-[var(--fg-muted)]" data-site="footerTagline">Healthcare AI Hackathon 2026</div>
           </div>
         </div>
         
         <div class="text-center text-sm text-[var(--fg-muted)]">
-          <p>MCP + A2A + FHIR Interoperability Platform</p>
-          <p class="mt-1">Built with care for healthcare innovation</p>
+          <p> data-site="footerDescription">MCP + A2A + FHIR Interoperability Platform</p>
+          <p class="mt-1"> data-site="footerSubDescription">Built with care for healthcare innovation</p>
         </div>
         
         <div class="flex items-center gap-4">
@@ -1038,7 +1038,7 @@
     // DATA & STATE
     // =============================================
     
-    const agentsData = {
+    let agentsData = {
       mcp: { id: 'mcp', name: 'MCP Context Agent', role: 'Context Management', status: 'online', load: 34, requests: 12847, uptime: '14d 6h', color: '#00ffcc', protocol: 'MCP', description: 'Manages AI model context and tool definitions', capabilities: ['Context State', 'Tool Registry', 'Prompt SDK'] },
       a2a: { id: 'a2a', name: 'A2A Router Agent', role: 'Message Routing', status: 'processing', load: 67, requests: 28456, uptime: '7d 12h', color: '#00b4ff', protocol: 'A2A', description: 'Routes messages between agents securely', capabilities: ['Agent Discovery', 'Secure Routing', 'Load Balancing'] },
       orchestrator: { id: 'orchestrator', name: 'Healthcare Orchestrator', role: 'Workflow Coordination', status: 'online', load: 45, requests: 41203, uptime: '30d 2h', color: '#f0f4ff', protocol: 'Multi', description: 'Central coordinator for healthcare workflows', capabilities: ['Workflow Engine', 'Decision Support', 'Audit Logging'] },
@@ -1047,7 +1047,7 @@
       api: { id: 'api', name: 'External API Gateway', role: 'API Management', status: 'online', load: 56, requests: 19234, uptime: '45d 14h', color: '#4a5f8a', protocol: 'External', description: 'Gateway for labs, pharmacy, insurance APIs', capabilities: ['Lab Results', 'Pharmacy', 'Insurance'] }
     };
 
-    const patientsData = [
+    let patientsData = [
       { id: 'pt-001', name: 'John Smith', age: 45, gender: 'male', status: 'stable' },
       { id: 'pt-002', name: 'Sarah Johnson', age: 62, gender: 'female', status: 'monitoring' },
       { id: 'pt-003', name: 'Michael Chen', age: 38, gender: 'male', status: 'critical' }
@@ -1090,12 +1090,43 @@
       ]
     };
 
-    const aiResponses = {
+    let aiResponses = {
       'Show patient vitals': 'Current patient vitals:\n• Heart Rate: 72 BPM (Normal)\n• Blood Pressure: 120/80 mmHg (Normal)\n• SpO2: 98% (Normal)\n• Temperature: 98.6°F (Normal)\n• Respiratory Rate: 16/min (Normal)\n\nAll vitals are within normal ranges.',
       'Explain FHIR Patient resource': 'FHIR Patient Resource (R4):\n\nThe Patient resource covers demographic and administrative information about a patient.\n\nKey elements:\n• identifier: Patient identifiers (MRN, SSN)\n• name: Patient name(s)\n• gender: Administrative gender\n• birthDate: Date of birth\n• telecom: Contact details\n• address: Physical addresses\n\nExample: Patient/12345 with status "active"',
       'What are the active alerts?': 'Active System Alerts:\n\n✓ No critical alerts\n⚠ 2 monitoring alerts:\n  • Patient pt-002: Elevated BP trending\n  • Patient pt-003: Requires reassessment\n\nAll agents operational. Last sync: 2 seconds ago.',
       'Generate care summary': 'Care Summary Generated:\n\nPatient: John Smith (pt-001)\n\nActive Conditions:\n• Hypertension (controlled)\n• Type 2 Diabetes (managed)\n\nCurrent Medications:\n• Lisinopril 10mg daily\n• Metformin 500mg BID\n\nNext Appointments:\n• Primary Care: 2026-02-15\n• Ophthalmology: 2026-03-01\n\nCare Team: Dr. Williams (PCP), Dr. Chen (Endo)'
     };
+
+    // Backend Content Application
+    async function loadBackendContent() {
+      try {
+        const res = await fetch('/api/content');
+        if (res.ok) applyBackendData(await res.json());
+      } catch (e) {
+        console.error('Failed to load backend content', e);
+      }
+    }
+
+    function applyBackendData(data) {
+      if (data.agents) agentsData = data.agents;
+      if (data.patients) patientsData = data.patients;
+      if (data.aiResponses) aiResponses = data.aiResponses;
+      currentPatient = patientsData.find(p => p.id === currentPatient?.id) || patientsData[0];
+      if (data.site) applySiteContent(data.site);
+    }
+
+    function applySiteContent(site) {
+      if (site.title) document.title = site.title;
+      document.querySelectorAll('[data-site]').forEach(el => {
+        const key = el.dataset.site;
+        if (site[key] == null) return;
+        if (el.tagName === 'INPUT' && el.placeholder !== undefined) {
+          el.placeholder = site[key];
+        } else {
+          el.innerHTML = site[key];
+        }
+      });
+    }
 
     // State
     let currentAgent = null;
@@ -1792,7 +1823,8 @@
     // INIT
     // =============================================
     
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadBackendContent();
       initScrollReveal();
       renderPatientList();
       startECG();

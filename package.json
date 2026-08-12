@@ -1,0 +1,17 @@
+{
+  "name": "agent-health",
+  "version": "1.0.0",
+  "description": "Healthcare AI Agent Command Center with backend admin panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["healthcare", "ai", "fhir", "mcp", "a2a"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5"
+  }
+}
