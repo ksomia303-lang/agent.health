@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentHealth Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0f172a; color: #e2e8f0; font-family: Inter, sans-serif; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 12px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: #94a3b8; text-transform: capitalize; }
+    input, textarea { width: 100%; background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 10px; color: #f8fafc; }
+    textarea { min-height: 80px; resize: vertical; }
+    button { background: #10b981; color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-weight: 600; cursor: pointer; }
+    button:hover { background: #059669; }
+    .saved { color: #10b981; font-weight: 600; }
+    .error { color: #ef4444; font-weight: 600; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-3xl font-bold text-emerald-400">AgentHealth Admin Panel</h1>
+      <a href="/" target="_blank" class="text-sm text-blue-400 hover:underline">Open Website ↗</a>
+    </div>
+
+    <p class="text-slate-400 mb-6">Edit text below and click Save. Changes instantly appear on the website.</p>
+
+    <div id="message"></div>
+
+    <form id="cms-form" class="space-y-4"></form>
+
+    <div class="mt-6 flex gap-4">
+      <button type="button" onclick="saveContent()">Save Changes</button>
+      <button type="button" onclick="resetContent()" style="background:#334155">Reset Defaults</button>
+    </div>
+  </div>
+
+  <script>
+    const defaultContentUrl = '/admin/default-content.json';
+    let content = {};
+
+    function keyToLabel(key) {
+      return key
+        .replace(/([A-Z])/g, ' $1')
+        .replace(/^./, str => str.toUpperCase())
+        .replace(/([0-9]+)/g, ' $1')
+        .trim();
+    }
+
+    function createField(key, value) {
+      const div = document.createElement('div');
+      div.className = 'card';
+      const label = document.createElement('label');
+      label.textContent = keyToLabel(key) + ` (${key})`;
+      const input = value.length > 50 ? document.createElement('textarea') : document.createElement('input');
+      input.name = key;
+      input.value = value;
+      div.appendChild(label);
+      div.appendChild(input);
+      return div;
+    }
+
+    async function loadContent() {
+      const res = await fetch('/api/content');
+      content = await res.json();
+      const form = document.getElementById('cms-form');
+      form.innerHTML = '';
+      Object.entries(content).forEach(([key, value]) => {
+        form.appendChild(createField(key, value));
+      });
+    }
+
+    async function saveContent() {
+      const form = document.getElementById('cms-form');
+      const inputs = form.querySelectorAll('input, textarea');
+      const updated = {};
+      inputs.forEach(input => updated[input.name] = input.value);
+      try {
+        const res = await fetch('/api/content', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updated)
+        });
+        const data = await res.json();
+        if (data.success) {
+          showMessage('Saved successfully! Refresh the website to see changes.', 'saved');
+        } else {
+          showMessage('Save failed.', 'error');
+        }
+      } catch (e) {
+        showMessage('Error saving: ' + e.message, 'error');
+      }
+    }
+
+    async function resetContent() {
+      if (!confirm('Reset all fields to default values?')) return;
+      try {
+        const res = await fetch('/admin/default-content.json');
+        const defaults = await res.json();
+        const form = document.getElementById('cms-form');
+        const inputs = form.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+          if (defaults[input.name] !== undefined) input.value = defaults[input.name];
+        });
+        showMessage('Defaults loaded. Click Save to apply.', 'saved');
+      } catch (e) {
+        showMessage('Could not load defaults.', 'error');
+      }
+    }
+
+    function showMessage(text, type) {
+      const msg = document.getElementById('message');
+      msg.className = type;
+      msg.textContent = text;
+      setTimeout(() => msg.textContent = '', 4000);
+    }
+
+    loadContent();
+  </script>
+</body>
+</html>
