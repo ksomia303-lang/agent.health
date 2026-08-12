@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentHealth Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #030712;
+      --bg-secondary: #0c1222;
+      --bg-card: #111827;
+      --bg-elevated: #1a2332;
+      --fg-primary: #f0f4ff;
+      --fg-secondary: #8b9fc7;
+      --fg-muted: #4a5f8a;
+      --accent-primary: #00ffcc;
+      --accent-secondary: #00b4ff;
+      --accent-tertiary: #9d5cff;
+      --accent-warning: #ffb340;
+      --accent-danger: #ff4d6d;
+      --accent-success: #00e89d;
+      --border-color: #1e3048;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--fg-primary); min-height: 100vh; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; }
+    .input {
+      width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--border-color); border-radius: 10px;
+      padding: 10px 14px; color: var(--fg-primary); font-family: 'Inter', sans-serif; font-size: 14px;
+      transition: border-color 0.2s;
+    }
+    .input:focus { outline: none; border-color: var(--accent-primary); }
+    textarea.input { min-height: 80px; resize: vertical; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: var(--bg-primary);
+      font-weight: 600; padding: 10px 20px; border-radius: 10px; border: none; cursor: pointer; font-family: 'Space Grotesk', sans-serif;
+    }
+    .btn-secondary {
+      background: transparent; color: var(--fg-primary); padding: 10px 20px; border-radius: 10px;
+      border: 1px solid var(--border-color); cursor: pointer;
+    }
+    .tab { padding: 10px 18px; border-radius: 10px; cursor: pointer; color: var(--fg-secondary); border: 1px solid transparent; }
+    .tab.active { background: rgba(0,255,204,0.1); border-color: rgba(0,255,204,0.3); color: var(--accent-primary); }
+    label { display: block; font-size: 12px; color: var(--fg-secondary); margin-bottom: 6px; text-transform: capitalize; }
+    .toast {
+      position: fixed; top: 20px; right: 20px; padding: 14px 20px; border-radius: 12px; color: #030712; font-weight: 600; z-index: 50;
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8">
+  <div id="login" class="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(0,0,0,0.85)] backdrop-blur-sm">
+    <div class="card w-full max-w-sm">
+      <h2 class="text-2xl font-bold mb-4">Admin Login</h2>
+      <p class="text-sm text-[var(--fg-secondary)] mb-4">Enter your admin secret to manage content.</p>
+      <input id="password" type="password" class="input mb-4" placeholder="Admin secret">
+      <button onclick="login()" class="btn-primary w-full">Login</button>
+      <p id="login-error" class="text-[var(--accent-danger)] text-sm mt-3 hidden">Invalid secret</p>
+    </div>
+  </div>
+
+  <div id="app" class="hidden max-w-6xl mx-auto">
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-3xl font-bold">AgentHealth Admin</h1>
+        <p class="text-sm text-[var(--fg-secondary)]">Manage website content, agents, patients, and AI responses.</p>
+      </div>
+      <div class="flex gap-3">
+        <button onclick="saveAll()" class="btn-primary">Save Changes</button>
+        <button onclick="resetData()" class="btn-secondary text-[var(--accent-danger)] border-[var(--accent-danger)]">Reset to Defaults</button>
+        <button onclick="logout()" class="btn-secondary">Logout</button>
+      </div>
+    </header>
+
+    <div class="flex flex-wrap gap-2 mb-6">
+      <div onclick="showTab('site')" class="tab active" data-tab="site">Site Content</div>
+      <div onclick="showTab('agents')" class="tab" data-tab="agents">Agents</div>
+      <div onclick="showTab('patients')" class="tab" data-tab="patients">Patients</div>
+      <div onclick="showTab('ai')" class="tab" data-tab="ai">AI Responses</div>
+    </div>
+
+    <div id="panel-site" class="tab-panel"></div>
+    <div id="panel-agents" class="tab-panel hidden"></div>
+    <div id="panel-patients" class="tab-panel hidden"></div>
+    <div id="panel-ai" class="tab-panel hidden"></div>
+  </div>
+
+  <script>
+    let data = { site: {}, agents: {}, patients: [], aiResponses: {} };
+    let token = localStorage.getItem('ah_token') || '';
+
+    function api(path, opts = {}) {
+      return fetch(path, { ...opts, headers: { 'Authorization': token, ...(opts.headers || {}) } });
+    }
+
+    async function login() {
+      token = document.getElementById('password').value.trim();
+      const res = await api('/api/content');
+      if (res.ok) {
+        localStorage.setItem('ah_token', token);
+        document.getElementById('login').classList.add('hidden');
+        document.getElementById('app').classList.remove('hidden');
+        await loadData();
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('ah_token');
+      location.reload();
+    }
+
+    async function loadData() {
+      const res = await api('/api/content');
+      if (!res.ok) return logout();
+      data = await res.json();
+      renderSite();
+      renderAgents();
+      renderPatients();
+      renderAI();
+    }
+
+    function showTab(name) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + name).classList.remove('hidden');
+    }
+
+    function toast(message, type = 'success') {
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.style.background = type === 'success' ? 'var(--accent-success)' : 'var(--accent-danger)';
+      el.textContent = message;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function fieldInput(key, value, onchange, type = 'text') {
+      const labelText = key.replace(/([A-Z])/g, ' $1').trim();
+      const isLong = typeof value === 'string' && (value.length > 60 || value.includes('<') || value.includes('\n'));
+      if (isLong || type === 'textarea') {
+        return `<div class="mb-4"><label>${labelText}</label><textarea class="input" data-key="${key}" oninput="${onchange}">${escapeHtml(value)}</textarea></div>`;
+      }
+      return `<div class="mb-4"><label>${labelText}</label><input type="${type}" class="input" data-key="${key}" value="${escapeHtml(value)}" oninput="${onchange}"></div>`;
+    }
+
+    function escapeHtml(str) {
+      if (str == null) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // Site
+    function renderSite() {
+      const container = document.getElementById('panel-site');
+      const keys = Object.keys(data.site || {}).sort();
+      container.innerHTML = `<div class="grid md:grid-cols-2 gap-4">${keys.map(k => fieldInput(k, data.site[k], 'updateSite(this)')).join('')}</div>`;
+    }
+
+    function updateSite(el) {
+      const key = el.dataset.key;
+      data.site[key] = el.value;
+    }
+
+    // Agents
+    function renderAgents() {
+      const container = document.getElementById('panel-agents');
+      const agents = Object.values(data.agents || {});
+      container.innerHTML = agents.map((agent, idx) => {
+        return `
+          <div class="card mb-4">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold">${agent.protocol} (${agent.id})</h3>
+              <button onclick="deleteAgent('${agent.id}')" class="text-sm text-[var(--accent-danger)]">Delete</button>
+            </div>
+            <div class="grid md:grid-cols-3 gap-4">
+              ${['name','role','status','protocol','uptime','color'].map(k => fieldInput(`${agent.id}_${k}`, agent[k], `updateAgent('${agent.id}', '${k}', this)`)).join('')}
+              ${fieldInput(`${agent.id}_load`, agent.load, `updateAgent('${agent.id}', 'load', this)`, 'number')}
+              ${fieldInput(`${agent.id}_requests`, agent.requests, `updateAgent('${agent.id}', 'requests', this)`, 'number')}
+              ${fieldInput(`${agent.id}_description`, agent.description, `updateAgent('${agent.id}', 'description', this)`, 'textarea')}
+              <div class="md:col-span-3 mb-4"><label>Capabilities (comma separated)</label><input type="text" class="input" value="${escapeHtml(agent.capabilities.join(', '))}" oninput="updateAgentCap('${agent.id}', this)"></div>
+            </div>
+          </div>
+        `;
+      }).join('') + `
+        <button onclick="addAgent()" class="btn-secondary">Add Agent</button>
+      `;
+    }
+
+    function updateAgent(id, key, el) {
+      let value = el.value;
+      if (key === 'load' || key === 'requests') value = parseInt(value) || 0;
+      data.agents[id][key] = value;
+    }
+
+    function updateAgentCap(id, el) {
+      data.agents[id].capabilities = el.value.split(',').map(s => s.trim()).filter(Boolean);
+    }
+
+    function deleteAgent(id) {
+      delete data.agents[id];
+      renderAgents();
+    }
+
+    function addAgent() {
+      const id = 'agent-' + Math.random().toString(36).substr(2, 4);
+      data.agents[id] = { id, name: 'New Agent', role: 'Role', status: 'online', load: 10, requests: 0, uptime: '0d 0h', color: '#00ffcc', protocol: 'NEW', description: '', capabilities: [] };
+      renderAgents();
+    }
+
+    // Patients
+    function renderPatients() {
+      const container = document.getElementById('panel-patients');
+      const patients = data.patients || [];
+      container.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead><tr class="text-[var(--fg-secondary)] border-b border-[var(--border-color)]"><th class="p-3">ID</th><th class="p-3">Name</th><th class="p-3">Age</th><th class="p-3">Gender</th><th class="p-3">Status</th><th class="p-3"></th></tr></thead>
+            <tbody>
+              ${patients.map((p, i) => `
+                <tr class="border-b border-[var(--border-color)]">
+                  <td class="p-3"><input class="input" value="${p.id}" oninput="updatePatient(${i}, 'id', this.value)"></td>
+                  <td class="p-3"><input class="input" value="${p.name}" oninput="updatePatient(${i}, 'name', this.value)"></td>
+                  <td class="p-3"><input class="input" type="number" value="${p.age}" oninput="updatePatient(${i}, 'age', parseInt(this.value)||0)"></td>
+                  <td class="p-3"><input class="input" value="${p.gender}" oninput="updatePatient(${i}, 'gender', this.value)"></td>
+                  <td class="p-3"><input class="input" value="${p.status}" oninput="updatePatient(${i}, 'status', this.value)"></td>
+                  <td class="p-3"><button onclick="deletePatient(${i})" class="text-[var(--accent-danger)]">Delete</button></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        <button onclick="addPatient()" class="btn-secondary mt-4">Add Patient</button>
+      `;
+    }
+
+    function updatePatient(i, key, value) {
+      data.patients[i][key] = value;
+    }
+
+    function deletePatient(i) {
+      data.patients.splice(i, 1);
+      renderPatients();
+    }
+
+    function addPatient() {
+      data.patients.push({ id: 'pt-00' + (data.patients.length + 1), name: 'New Patient', age: 30, gender: 'unknown', status: 'stable' });
+      renderPatients();
+    }
+
+    // AI Responses
+    function renderAI() {
+      const container = document.getElementById('panel-ai');
+      const responses = data.aiResponses || {};
+      container.innerHTML = Object.keys(responses).map((key, i) => `
+        <div class="card mb-4">
+          <label class="mb-2">Prompt</label>
+          <input class="input mb-3" value="${escapeHtml(key)}" oninput="updateAIKey(${i}, this.value, '${escapeHtml(key)}')">
+          <label class="mb-2">Response</label>
+          <textarea class="input" rows="6" oninput="updateAIValue('${escapeHtml(key)}', this.value)">${escapeHtml(responses[key])}</textarea>
+          <button onclick="deleteAI('${escapeHtml(key)}')" class="mt-3 text-sm text-[var(--accent-danger)]">Delete</button>
+        </div>
+      `).join('') + `<button onclick="addAI()" class="btn-secondary">Add Response</button>`;
+    }
+
+    function updateAIKey(i, newKey, oldKey) {
+      if (newKey === oldKey) return;
+      const entries = Object.entries(data.aiResponses);
+      entries[i][0] = newKey;
+      data.aiResponses = Object.fromEntries(entries);
+    }
+
+    function updateAIValue(key, value) {
+      data.aiResponses[key] = value;
+    }
+
+    function deleteAI(key) {
+      delete data.aiResponses[key];
+      renderAI();
+    }
+
+    function addAI() {
+      data.aiResponses['New Prompt'] = 'Type response here...';
+      renderAI();
+    }
+
+    async function saveAll() {
+      const res = await api('/api/content', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        toast('Saved successfully');
+      } else {
+        toast('Failed to save', 'error');
+      }
+    }
+
+    async function resetData() {
+      if (!confirm('Reset all content to default values?')) return;
+      const res = await api('/api/reset', { method: 'POST' });
+      if (res.ok) {
+        toast('Reset to defaults');
+        await loadData();
+      } else {
+        toast('Reset failed', 'error');
+      }
+    }
+
+    // Auto-login if token exists
+    (async function init() {
+      if (token) {
+        const res = await api('/api/content');
+        if (res.ok) {
+          document.getElementById('login').classList.add('hidden');
+          document.getElementById('app').classList.remove('hidden');
+          await loadData();
+        } else {
+          localStorage.removeItem('ah_token');
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
